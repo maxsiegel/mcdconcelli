@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Audio Texture Lab (McDermott-Simoncelli)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="layout">
+      <header class="hero">
+        <p class="eyebrow">Browser Demo</p>
+        <h1>Audio Texture Lab</h1>
+        <p class="lede">
+          Select an open-licensed field recording, then synthesize a new texture by matching
+          McDermott-Simoncelli-style subband envelope statistics.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <h2>Source And Controls</h2>
+
+        <label for="sound-select">Example sound</label>
+        <select id="sound-select"></select>
+
+        <div class="meta" id="sound-meta"></div>
+
+        <div class="grid-2">
+          <label for="fft-size">FFT size</label>
+          <select id="fft-size">
+            <option value="4096">4096</option>
+            <option value="8192" selected>8192</option>
+            <option value="16384">16384</option>
+          </select>
+
+          <label for="num-bands">Filter bands</label>
+          <input id="num-bands" type="number" min="6" max="32" value="16">
+
+          <label for="iterations">Iterations</label>
+          <input id="iterations" type="number" min="5" max="200" value="40">
+        </div>
+
+        <div class="actions">
+          <button id="load-btn">Load Source</button>
+          <button id="play-source-btn" disabled>Play Source Segment</button>
+          <button id="synthesize-btn" disabled>Synthesize Texture</button>
+          <button id="play-texture-btn" disabled>Play Texture</button>
+          <button id="download-btn" disabled>Download Texture WAV</button>
+        </div>
+
+        <p id="status" class="status">Select a source and click Load Source.</p>
+      </section>
+
+      <section class="panel waveforms">
+        <h2>Waveforms</h2>
+        <div class="wave-grid">
+          <figure>
+            <figcaption>Source segment</figcaption>
+            <canvas id="source-canvas" width="960" height="220"></canvas>
+          </figure>
+          <figure>
+            <figcaption>Synthesized texture</figcaption>
+            <canvas id="texture-canvas" width="960" height="220"></canvas>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel licenses">
+        <h2>Open Audio Sources</h2>
+        <ul id="attribution-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
